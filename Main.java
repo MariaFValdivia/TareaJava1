@@ -9,8 +9,8 @@ public class Main {
 
         double temperatura = 0;
         boolean temperaturaValida = false;
-        float temperaturaFria = 10;
-        float temperaturaTemplada = 25;
+        float temperaturaFria = -110;
+        float temperaturaTemplada = 0;
         float temperaturaCalurosa = 39;
         float temperaturaExtrema = 100;
         double consumoPorHora = 0;
@@ -20,10 +20,8 @@ public class Main {
             System.out.println("Ingrese la temperatura acutal:");
             if (sc.hasNextDouble()) {
                 temperatura = sc.nextDouble();
-                if (temperatura >= 0) {
+                if (temperatura <= 0) {
                     temperaturaValida = true;
-                } else {
-                    System.out.println("Ingrese una temperatura mayor a 0.");
                 }
             } else {
                 System.out.println("Escriba una temperatura válida");
@@ -36,7 +34,9 @@ public class Main {
             double consumoTotal = 0;
             if (temperatura > 100) {
                 System.out.println("¡La temperatura es demasiado alta! Ten un plan de emergencia y consigue ayuda pronto.");
-            } else if (temperatura <= temperaturaFria) {
+            } else if (temperatura > -100) {
+                System.out.println("La temperatura es muy fría, consigue abrigo rápidamente");
+            }  else if (temperatura <= temperaturaFria) {
                 System.out.println("La temperatura está fría.");
                 botellasDeAgua = 2;
             } else if (temperatura <= temperaturaTemplada) {
